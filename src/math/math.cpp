@@ -7,6 +7,8 @@
 #include <array>
 #include <type_traits>
 
+#include "math/math.hpp"
+
 // Forward declarations
 void matrix_vect4_mult(const float matrix[16], const float in[4], float out[4]);
 void vect4_copy(const float in[4], float out[4]);
