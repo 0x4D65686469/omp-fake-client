@@ -17,13 +17,17 @@ endif()
 
 add_executable(omp-fake-client
     src/main.cpp
+    src/math.cpp
 )
 target_link_libraries(omp-fake-client PRIVATE raknet)
 
 target_include_directories(omp-fake-client PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/RakNet/Include
     ${CMAKE_CURRENT_SOURCE_DIR}/RakNet/Include/raknet
+    ${CMAKE_CURRENT_SOURCE_DIR}/RakNet  
 )
+
+target_compile_definitions(omp-fake-client PRIVATE OPENMP_CLIENT_BUILD)
 
 if(WIN32)
     target_link_libraries(omp-fake-client PRIVATE Ws2_32)
