@@ -110,7 +110,10 @@ bool Client::send_rpc(std::uint8_t rpc_id, const void* data, std::size_t bytes) 
 void Client::disconnect() noexcept {
     if (!peer_) return;
     if (g_active_client == this) g_active_client = nullptr;
-    peer_->Disconnect(300);
+
+    if (connected_) {
+        peer_->Disconnect(300);
+    }
     RakNet::RakNetworkFactory::DestroyRakPeerInterface(peer_);
     peer_ = nullptr;
     connected_ = false;

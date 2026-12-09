@@ -1,10 +1,14 @@
 #include "cli/parser.hpp"
 #include "log/logger.hpp"
 #include "app/application.hpp"
+#include "util/signal.hpp"
 
 #include <cstdio>
 
 int main(int argc, char* argv[]) {
+
+    ofc::util::install_shutdown_handler();
+
     auto config_opt = ofc::parse_args(argc, argv);
     if (!config_opt) {
         return 1;  // help printed or error

@@ -5,6 +5,7 @@
 #include "net/auth.hpp"
 #include "net/client.hpp"
 #include "net/constants.hpp"
+#include "util/signal.hpp"
 
 #include <raknet/BitStream.h>
 #include <raknet/NetworkTypes.h>
@@ -279,7 +280,7 @@ int Application::run() noexcept {
     c.last_sync = std::chrono::steady_clock::now();
     c.last_ping = c.last_sync;
 
-    while (c.running) {
+    while (c.running && !util::should_shutdown()) {
         if (!c.client.poll()) break;
 
         const auto now = std::chrono::steady_clock::now();
@@ -298,6 +299,9 @@ int Application::run() noexcept {
         std::this_thread::sleep_for(std::chrono::milliseconds(5));
     }
 
+    if (util::should_shutdown() && c.client.is_connected()) {
+        OFC_LOG_INFO("Disconnecting from server...");
+    }
     c.client.disconnect();
     return 0;
 }

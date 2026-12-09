@@ -31,6 +31,7 @@ add_executable(omp-fake-client
     src/math/math.cpp
     src/net/client.cpp
     src/net/auth.cpp
+    src/util/signal.cpp
 )
 
 target_include_directories(omp-fake-client SYSTEM PRIVATE
