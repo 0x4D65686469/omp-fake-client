@@ -20,6 +20,11 @@ add_executable(omp-fake-client
 )
 target_link_libraries(omp-fake-client PRIVATE raknet)
 
+target_include_directories(omp-fake-client PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/RakNet/Include
+    ${CMAKE_CURRENT_SOURCE_DIR}/RakNet/Include/raknet
+)
+
 if(WIN32)
     target_link_libraries(omp-fake-client PRIVATE Ws2_32)
 endif()
